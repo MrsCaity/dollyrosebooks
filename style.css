@@ -2,7 +2,7 @@
    Dolly Rose — dollyrosebooks.com
    Bright, warm, zany rom-com. Palette + type per brand pack §5:
    coral / pink / teal / sky on cream, big bold rounded type.
-   Mobile-first. One stylesheet, no framework.
+   Mobile-first. One stylesheet, no framework, no JavaScript.
    ============================================================ */
 
 :root {
@@ -10,15 +10,20 @@
   --coral-deep: #e8492f;
   --pink: #f97ba8;
   --pink-soft: #ffe3ee;
+  --pink-pale: #fff3f8;
   --teal: #17a398;
   --teal-deep: #0f7a72;
   --sky: #7ec8e3;
+  --sky-pale: #e8f6fb;
+  --sun: #ffd166;
   --cream: #fff8f0;
   --paper: #ffffff;
   --ink: #402e32;
   --ink-soft: #6f5a5e;
   --radius: 18px;
-  --shadow: 0 6px 24px rgba(232, 73, 47, 0.12);
+  --shadow: 0 10px 30px rgba(232, 73, 47, 0.14);
+  --shadow-soft: 0 4px 16px rgba(64, 46, 50, 0.10);
+  --shadow-lift: 0 18px 38px rgba(232, 73, 47, 0.20);
 }
 
 * { box-sizing: border-box; }
@@ -27,7 +32,11 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--cream);
+  background:
+    radial-gradient(560px 300px at 8% 0%, rgba(126, 200, 227, 0.16), transparent 70%),
+    radial-gradient(640px 340px at 96% 12%, rgba(249, 123, 168, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--cream), #fff3e6 55%, var(--cream));
+  background-attachment: fixed;
   color: var(--ink);
   font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 1.05rem;
@@ -53,8 +62,10 @@ a:hover { color: var(--coral-deep); }
 /* ---------- Header / nav ---------- */
 
 .site-header {
-  background: var(--paper);
-  border-bottom: 3px solid var(--pink-soft);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--coral), var(--pink), var(--sky), var(--teal)) 1;
+  box-shadow: 0 4px 18px rgba(64, 46, 50, 0.08);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -95,9 +106,11 @@ a:hover { color: var(--coral-deep); }
 
 .nav-links a:hover { color: var(--coral-deep); }
 
+/* ---------- Buttons ---------- */
+
 .btn {
   display: inline-block;
-  background: var(--coral);
+  background: linear-gradient(160deg, var(--coral), var(--coral-deep));
   color: #fff !important;
   font-family: "Baloo 2", "Nunito", sans-serif;
   font-weight: 700;
@@ -107,14 +120,18 @@ a:hover { color: var(--coral-deep); }
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: transform 0.12s ease, background 0.12s ease;
+  box-shadow: 0 6px 16px rgba(232, 73, 47, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
 
-.btn:hover { background: var(--coral-deep); transform: translateY(-1px); }
+.btn:hover {
+  background: linear-gradient(160deg, #ff7d6e, var(--coral-deep));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(232, 73, 47, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
 
-.btn-teal { background: var(--teal); }
-.btn-teal:hover { background: var(--teal-deep); }
+.btn-teal { background: linear-gradient(160deg, #1fbdb0, var(--teal-deep)); box-shadow: 0 6px 16px rgba(15, 122, 114, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.btn-teal:hover { background: linear-gradient(160deg, #25ccbe, var(--teal-deep)); box-shadow: 0 10px 22px rgba(15, 122, 114, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 
 .btn[disabled] {
   background: #e8d9d4;
@@ -124,11 +141,20 @@ a:hover { color: var(--coral-deep); }
   transform: none;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (index) ---------- */
 
 .hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
   text-align: center;
-  padding: 3rem 0 2rem;
+  background: linear-gradient(155deg, #ffffff 20%, var(--pink-pale) 60%, #ffedda);
+  border: 1px solid #ffe0d6;
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  padding: 2.4rem 1.4rem;
+  margin-top: 1.8rem;
 }
 
 .hero .brand-hero {
@@ -136,6 +162,7 @@ a:hover { color: var(--coral-deep); }
   font-weight: 800;
   color: var(--coral-deep);
   margin-bottom: 0.1em;
+  text-shadow: 0 3px 0 rgba(249, 123, 168, 0.25);
 }
 
 .hero .tagline {
@@ -147,31 +174,107 @@ a:hover { color: var(--coral-deep); }
 }
 
 .hero .greeting {
-  max-width: 42rem;
+  max-width: 34rem;
   margin: 0 auto;
   color: var(--ink-soft);
   font-size: 1.12rem;
 }
 
+.hero-art {
+  position: relative;
+  margin: 0 auto;
+  max-width: 340px;
+  transform: rotate(1.6deg);
+}
+
+.hero-art img {
+  display: block;
+  width: 100%;
+  border: 6px solid #fff;
+  border-radius: 26px;
+  box-shadow: var(--shadow-lift);
+}
+
+.hero-badge {
+  position: absolute;
+  left: -0.7rem;
+  bottom: 1.1rem;
+  transform: rotate(-6deg);
+  background: linear-gradient(160deg, var(--coral), var(--coral-deep));
+  color: #fff;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 0.45rem 1rem;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(232, 73, 47, 0.40);
+}
+
+@media (min-width: 820px) {
+  .hero {
+    grid-template-columns: 1.05fr 0.95fr;
+    text-align: left;
+    padding: 3rem 3rem;
+  }
+  .hero .greeting { margin: 0; }
+  .hero-art { max-width: 380px; }
+}
+
+/* ---------- About top (portrait beside bio) ---------- */
+
+.about-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.8rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.about-art {
+  margin: 0 auto;
+  max-width: 300px;
+  transform: rotate(-1.6deg);
+}
+
+.about-art img {
+  display: block;
+  width: 100%;
+  border: 6px solid #fff;
+  border-radius: 26px;
+  box-shadow: var(--shadow-lift);
+}
+
+@media (min-width: 820px) {
+  .about-top { grid-template-columns: 1.1fr 0.9fr; }
+  .about-art { margin: 0 0 0 auto; }
+}
+
 /* ---------- Free novella block (sits ABOVE the books) ---------- */
 
 .magnet {
-  background: linear-gradient(135deg, var(--pink-soft), #fff1e2);
+  background: linear-gradient(135deg, var(--pink-soft), #fff1e2 55%, var(--sky-pale));
   border: 3px dashed var(--pink);
-  border-radius: var(--radius);
-  padding: 2rem 1.5rem;
+  border-radius: 26px;
+  padding: 2.2rem 1.5rem;
   margin: 1.5rem 0 2.5rem;
   text-align: center;
   box-shadow: var(--shadow);
 }
 
 .magnet .kicker {
+  display: inline-block;
+  background: #fff;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-weight: 800;
   font-size: 0.8rem;
   color: var(--coral-deep);
-  margin: 0 0 0.4rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  margin: 0 0 0.7rem;
 }
 
 .magnet h2 {
@@ -204,6 +307,7 @@ a:hover { color: var(--coral-deep); }
   background: var(--paper);
   color: var(--ink);
   width: 100%;
+  box-shadow: inset 0 2px 5px rgba(64, 46, 50, 0.07);
 }
 
 .signup-form input[type="email"]:focus {
@@ -231,6 +335,18 @@ a:hover { color: var(--coral-deep); }
   text-align: center;
 }
 
+.section-title::after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 6px;
+  margin: 0.45rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--coral), var(--pink), var(--teal));
+}
+
+main .section-title[style]::after { margin-left: 0; }
+
 .section-sub {
   text-align: center;
   color: var(--ink-soft);
@@ -250,35 +366,109 @@ a:hover { color: var(--coral-deep); }
 }
 
 .book-card {
-  background: var(--paper);
+  background: linear-gradient(170deg, #ffffff, #fffaf4);
+  border: 1px solid #ffe9df;
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
   padding: 1.4rem;
   display: flex;
   gap: 1.2rem;
   align-items: flex-start;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Cover slots: designed mini covers, not wireframes.
+   Layers: gradient sky, striped awning across the top (::before),
+   a soft sun disc (::after), a book-spine shade on the left edge,
+   and a translucent title band. Text spans sit above the art. */
 .cover-slot {
+  position: relative;
+  overflow: hidden;
   flex: 0 0 118px;
   aspect-ratio: 2 / 3;
-  border-radius: 10px;
-  background: linear-gradient(160deg, var(--coral), var(--pink));
+  border-radius: 8px 12px 12px 8px;
+  background: linear-gradient(165deg, #ffd9a0 0%, var(--pink) 48%, var(--coral) 100%);
   color: #fff;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   text-align: center;
-  padding: 0.7rem;
+  padding: 1.55rem 0.55rem 0.7rem;
   font-family: "Baloo 2", "Nunito", sans-serif;
+  box-shadow:
+    inset 7px 0 12px rgba(120, 30, 10, 0.28),
+    inset -2px 0 4px rgba(255, 255, 255, 0.35),
+    0 12px 22px rgba(64, 46, 50, 0.28);
 }
 
-.cover-slot .cover-kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; }
-.cover-slot .cover-title { font-size: 1.05rem; font-weight: 800; line-height: 1.25; margin: 0.35rem 0; }
-.cover-slot .cover-author { font-size: 0.8rem; font-weight: 700; }
+.cover-slot::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 15%;
+  background: repeating-linear-gradient(90deg, #ffffff 0 11px, var(--teal) 11px 22px);
+  border-bottom: 3px solid rgba(255, 255, 255, 0.85);
+  opacity: 0.95;
+}
 
-.cover-slot.teal { background: linear-gradient(160deg, var(--teal), var(--sky)); }
+.cover-slot::after {
+  content: "";
+  position: absolute;
+  top: 24%;
+  right: 9%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8dc, var(--sun));
+  opacity: 0.9;
+}
+
+.cover-slot.teal {
+  background: linear-gradient(165deg, var(--sky) 0%, var(--teal) 55%, var(--teal-deep) 100%);
+}
+
+.cover-slot.teal::before {
+  background: repeating-linear-gradient(90deg, #ffffff 0 11px, var(--coral) 11px 22px);
+}
+
+.cover-slot > span { position: relative; z-index: 1; }
+
+.cover-slot .cover-kicker {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--coral-deep);
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(64, 46, 50, 0.25);
+}
+
+.cover-slot.teal .cover-kicker { color: var(--teal-deep); }
+
+.cover-slot .cover-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0.35rem 0;
+  text-shadow: 0 2px 6px rgba(64, 46, 50, 0.45);
+}
+
+.cover-slot .cover-author {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  border-top: 2px solid rgba(255, 255, 255, 0.75);
+  padding-top: 0.35rem;
+}
 
 .book-info h3 { font-size: 1.35rem; margin-bottom: 0.3rem; }
 .book-info .series-line { font-weight: 800; color: var(--teal-deep); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
@@ -290,7 +480,7 @@ a:hover { color: var(--coral-deep); }
 
 .badge-soon {
   display: inline-block;
-  background: var(--pink);
+  background: linear-gradient(160deg, var(--pink), #f25c92);
   color: #fff;
   font-weight: 800;
   font-size: 0.78rem;
@@ -298,14 +488,15 @@ a:hover { color: var(--coral-deep); }
   letter-spacing: 0.08em;
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(242, 92, 146, 0.35);
 }
 
-/* ---------- Trope strip / fact blocks ---------- */
+/* ---------- Trope chips / fact blocks ---------- */
 
 .trope-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.55rem;
   justify-content: center;
   list-style: none;
   padding: 0;
@@ -313,14 +504,18 @@ a:hover { color: var(--coral-deep); }
 }
 
 .trope-strip li {
-  background: var(--paper);
+  background: linear-gradient(160deg, #ffffff, var(--sky-pale));
   border: 2px solid var(--sky);
   color: var(--teal-deep);
   font-weight: 800;
-  padding: 0.3rem 0.9rem;
+  padding: 0.32rem 0.95rem;
   border-radius: 999px;
   font-size: 0.95rem;
+  box-shadow: var(--shadow-soft);
 }
+
+.trope-strip li:nth-child(3n+1) { border-color: var(--pink); color: var(--coral-deep); background: linear-gradient(160deg, #ffffff, var(--pink-pale)); }
+.trope-strip li:nth-child(3n+2) { border-color: var(--teal); background: linear-gradient(160deg, #ffffff, #e2f5f2); }
 
 .fact-grid {
   display: grid;
@@ -334,12 +529,15 @@ a:hover { color: var(--coral-deep); }
 }
 
 .fact-card {
-  background: var(--paper);
+  background: linear-gradient(170deg, #ffffff, #fffaf4);
   border-top: 6px solid var(--pink);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
   padding: 1.2rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+
+.fact-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 
 .fact-card:nth-child(2) { border-top-color: var(--teal); }
 .fact-card:nth-child(3) { border-top-color: var(--coral); }
@@ -353,10 +551,10 @@ a:hover { color: var(--coral-deep); }
 .page .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 44rem; }
 
 .callout {
-  background: var(--paper);
+  background: linear-gradient(150deg, #ffffff, #eefaf7);
   border-left: 6px solid var(--teal);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
   padding: 1.3rem 1.5rem;
   margin: 2rem 0;
 }
@@ -366,28 +564,48 @@ a:hover { color: var(--coral-deep); }
 /* ---------- Footer ---------- */
 
 .site-footer {
-  background: var(--paper);
-  border-top: 3px solid var(--pink-soft);
+  background: linear-gradient(180deg, var(--pink-pale), var(--pink-soft) 130%);
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--teal), var(--sky), var(--pink), var(--coral)) 1;
   margin-top: 3rem;
-  padding: 2.2rem 0 2rem;
+  padding: 2.4rem 0 2rem;
   text-align: center;
 }
 
 .site-footer .footer-name {
   font-family: "Baloo 2", "Nunito", sans-serif;
   font-weight: 800;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   color: var(--coral-deep);
 }
 
 .social-row {
   display: flex;
-  gap: 1.2rem;
+  gap: 0.8rem;
   justify-content: center;
   list-style: none;
   padding: 0;
-  margin: 1rem 0;
+  margin: 1.1rem 0;
   font-weight: 800;
+}
+
+.social-row a {
+  display: inline-block;
+  background: #fff;
+  color: var(--teal-deep);
+  text-decoration: none;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid var(--sky);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.social-row a:hover {
+  color: var(--coral-deep);
+  border-color: var(--pink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 
 .footer-fine {
